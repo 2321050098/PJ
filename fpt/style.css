@@ -1,0 +1,655 @@
+body {
+  margin: 0;
+  background-color: #252525;
+}
+
+header {
+  background-color: black;
+}
+
+.header-container {
+  display: flex;
+  justify-content: space-between;
+  background-color: black;
+  width: 70%;
+  margin: auto;
+}
+
+.danhmuc {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 10px 0;
+}
+
+.logo {
+  width: 15%;
+}
+
+h2 {
+  /* display: block;
+    font-size: 1,5em;
+    margin-block-start: 0,83em;
+    margin-block-end: 0,83em;
+    margin-inline-start: 0px;
+    margin-inline-end: 0px;
+    unicode-bidi: isolate; */
+  font: 24px "SFProDisplay", Arial, sans-serif;
+  margin: 0px 0px 16px;
+}
+
+ul {
+  list-style: none;
+  display: flex;
+  padding: 0;
+  gap: 20px
+}
+
+a {
+  text-decoration: none;
+  font-weight: bolder;
+  color: #9b9b9b;
+  font-size: 16px;
+  font-family: "SFProDisplay", Arial, sans-serif;
+}
+
+a:hover {
+  color: orange;
+}
+
+button {
+  background-color: black;
+}
+
+.danhmuc-lienket .list {
+  border: none;
+}
+
+.nut {
+  height: 20px;
+  /* max-width: 100%;
+    vertical-align: middle;
+    border-style: none; */
+}
+
+.chucnang {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.muagoi {
+  background-color: orange;
+  border: none;
+  color: white;
+  padding: 10px 20px;
+  width: 100px;
+  border-radius: 10px;
+}
+
+.dangnhap {
+  background-color: black;
+  color: white;
+  border: none;
+  width: 100px;
+}
+
+main {
+  background-color: #131314;
+  color: white;
+  width: 100%;
+  /* height: 1000px; */
+}
+
+.quangcao {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  overflow: hidden;
+}
+
+.quangcao img {
+  width: 100%;
+  max-width: 1920px;
+  height: auto;
+  display: block;
+}
+
+/* Slide Show */
+.slider {
+  /* display: flex; */
+  position: relative;
+  height: auto;
+  width: auto;
+  max-width: 1000px;
+  /* box-shadow: 0px 10px 30px; */
+  /* padding: 60px; */
+  /* border-radius: 15px; */
+  text-align: center;
+  overflow: hidden;
+}
+
+.slides {
+  position: relative;
+}
+
+.slide {
+  opacity: 0;
+  transform: translateX(100%);
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.slide.active {
+  opacity: 1;
+  transform: translateX(0);
+  position: relative;
+}
+
+.slide img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Slide overlay để tạo hiệu ứng tối dần */
+.slide-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 60%;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0.4) 50%, transparent 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Nút Xem ngay */
+.xem-ngay-btn {
+  position: absolute;
+  bottom: 30px;
+  left: 30px;
+  background: linear-gradient(135deg, #ff6600 0%, #ff3300 100%);
+  color: white;
+  border: none;
+  padding: 14px 28px;
+  font-size: 18px;
+  font-weight: bold;
+  font-family: "SFProDisplay", Arial, sans-serif;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  z-index: 10;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(255, 102, 0, 0.4);
+}
+
+.xem-ngay-btn:hover {
+  background: linear-gradient(135deg, #ff7700 0%, #ff4400 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(255, 102, 0, 0.6);
+}
+
+.xem-ngay-btn:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 10px rgba(255, 102, 0, 0.4);
+}
+
+.xem-ngay-btn .play-icon {
+  font-size: 16px;
+  display: inline-block;
+  margin-right: 2px;
+}
+
+.xem-ngay-btn span:not(.play-icon) {
+  letter-spacing: 0.5px;
+}
+
+/* Nút điều hướng */
+
+.prev,
+.next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0, 0, 0, 0.5);
+  color: #fff;
+  border: none;
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+  border-radius: 50%;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.3s ease, transform 0.3s ease;
+  z-index: 10;
+}
+
+/* Hiệu ứng trỏ chuột */
+.prev:hover,
+.next:hover {
+  background: rgba(0, 0, 0, 0.9);
+  transform: scale(1.1);
+}
+
+.prev {
+  left: 10px;
+}
+
+.next {
+  right: 10px;
+}
+
+/* .slideShow {
+    width: auto;
+    height: 85vh;
+    display: flex;
+    animation: bg-Slide 60s linear infinite;
+    background-repeat: no-repeat;
+    background-size: 100% auto;
+} */
+
+.container {
+  width: 70%;
+  background-color: black;
+  /* height: 1000px; */
+  margin: auto;
+}
+
+.banner {
+  width: 98%;
+}
+
+.qc {
+  margin-top: 10px;
+  width: 98%;
+  border-radius: 10px;
+}
+
+.tentheloai {
+  margin: 20px;
+}
+
+.danhsach {
+  display: flex;
+  justify-content: space-evenly;
+  margin-top: 20px;
+}
+
+.phim {
+  width: 19%;
+}
+
+.phim img {
+  width: 100%;
+}
+
+hr {
+  margin-top: 1rem;
+  margin-bottom: 1rem;
+  border: 0;
+  border-top: 1px solid rgba(237, 229, 229, 0.1);
+}
+
+hr {
+  box-sizing: content-box;
+  height: 0;
+  overflow: visible;
+}
+
+hr {
+  display: block;
+  margin-block-start: 0.5em;
+  margin-block-end: 0.5em;
+  margin-inline-start: auto;
+  margin-inline-end: auto;
+  color: gray;
+  unicode-bidi: isolate;
+  overflow: hidden;
+  border-style: inset;
+  border-width: 1px;
+}
+
+.devide {
+  width: 100%;
+  border: 0.5px solid #252525;
+  margin: 30px 15px;
+}
+
+footer {
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+footer .container {
+  background-color: #131314;
+  padding: 4rem;
+  display: flex;
+  flex-wrap: wrap;
+  width: 100%;
+  height: 100%;
+  gap: 4rem;
+}
+
+footer .container .profile {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 25%;
+}
+
+footer .container .link-container {
+  width: 70%;
+  display: flex;
+  gap: 4rem;
+}
+
+footer .container .link-container .Về-FPTPlay,
+footer .container .link-container .Dịch-Vụ,
+footer .container .link-container .Quy-Định {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 30%;
+}
+
+footer .container .profile .logo {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+footer .container .profile .logo img {
+  width: 200%;
+  height: 25px;
+}
+
+footer .container .profile .logo a {
+  font-size: 24px;
+  font-weight: bold;
+  color: #fff;
+}
+
+footer .container .profile p {
+  font-weight: 400;
+  margin-bottom: 8px;
+}
+
+footer .container .profile .social-media-container {
+  display: flex;
+  gap: 8px;
+}
+
+/* footer .container .profile .social-media-container .social-media {
+  cursor: pointer;
+  width: 35px;
+  height: 35px;
+  padding: 6px;
+  border-radius: 50%;
+  background-color: #131314;
+  transition: transform 1s linear;
+} */
+
+footer .container .profile .social-media-container .social-media:hover {
+  transform: rotateY(360deg);
+}
+
+footer .container .link-container .Về-FPTPlay h1,
+footer .container .link-container .Dịch-Vụ h1,
+footer .container .link-container .Quy-Định h1,
+footer .container .link-container .TTLH h1 {
+  font: 14px "SFProDisplay", Arial, sans-serif;
+  color: #ffffffb0;
+  height: 20px;
+  display: flex;
+  align-items: center;
+}
+
+footer .container .link-container .Về-FPTPlay ul,
+footer .container .link-container .Dịch-Vụ ul,
+footer .container .link-container .Quy-Định ul,
+footer .container .link-container .TTLH ul {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+footer .container .link-container .Về-FPTPlay ul li,
+footer .container .link-container .Dịch-Vụ ul li,
+footer .container .link-container .Quy-Định ul li,
+footer .container .link-container .TTLH ul li {
+  cursor: pointer;
+}
+
+footer .container .link-container .Về-FPTPlay ul li::after,
+footer .container .link-container .Dịch-Vụ ul li::after,
+footer .container .link-container .Quy-Định ul li::after {
+  content: "";
+  display: block;
+  border-bottom: 2px solid #efebeb;
+  width: 50%;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 1s linear;
+  margin-top: 2px;
+}
+
+footer .container .link-container .Về-FPTPlay ul li:hover::after,
+footer .container .link-container .Dịch-Vụ ul li:hover::after,
+footer .container .link-container .Quy-Định ul li:hover::after,
+footer .container .link-container .TTLH ul li:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+  transition: transform 0.6s linear;
+}
+
+footer .container .link-container .Về-FPTPlay ul li a,
+footer .container .link-container .Dịch-Vụ ul li a,
+footer .container .link-container .Quy-Định ul li a,
+footer .container .link-container .TTLH ul li a {
+  color: #fff;
+}
+
+@media screen and (max-width: 1536px) {
+  footer .container {
+    gap: 2rem;
+  }
+
+  footer .container .link-container {
+    gap: 2rem;
+  }
+}
+
+@media screen and (max-width: 1024px) {
+
+  footer .container .link-container .Về-FPTPlay ul li::after,
+  footer .container .link-container .Dịch-Vụ ul li::after,
+  footer .container .link-container .Quy-Định ul li::after,
+  footer .container .link-container .TTLH ul li::after {
+    width: 60%;
+  }
+}
+
+@media screen and (max-width: 767px) {
+  footer .container {
+    padding: 1rem 2rem;
+  }
+
+  footer .container .profile {
+    width: 100%;
+  }
+
+  footer .container .link-container {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  footer .container .link-container .Về-FPTPlay ul li::after,
+  footer .container .link-container .Dịch-Vụ ul li::after,
+  footer .container .link-container .Quy-Định ul li::after,
+  footer .container .link-container .TTLH ul li::after {
+    width: 100%;
+  }
+}
+
+@media screen and (max-width: 610px) {
+
+  footer .container .profile,
+  footer .container .link-container {
+    width: 100%;
+  }
+
+  footer .container .link-container .Về-FPTPlay,
+  footer .container .link-container .Dịch-Vụ,
+  footer .container .link-container .Quy-Định,
+  footer .container .link-container .TTLH {
+    width: 30%;
+  }
+}
+
+@media screen and (max-width: 450px) {
+
+  footer .container .link-container .Về-FPTPlay,
+  footer .container .link-container .Dịch-Vụ,
+  footer .container .link-container .Quy-Định,
+  footer .container .link-container .TTLH {
+    width: 50%;
+  }
+}
+
+
+/* @keyframes bg-Slide {
+    0% {
+        background-image: url('https://images.fptplay53.net/media/OTT/VOD/2025/05/16/pho-son-hai-fpt-play-1747383604665_Landscape.jpg?w=450&c=0&fmt=webp');
+    }
+    20% {
+        background-image: url('https://images.fptplay53.net/media/OTT/VOD/2025/08/29/sat-nhan-bo-ngua-fpt-play-1756451126177_Landscape.jpg?w=450&c=0&fmt=webp');
+    }
+    40% {
+        background-image: url('https://images.fptplay53.net/media/OTT/VOD/2025/08/30/thanh-xuan-cua-toi-fpt-play-1756525349007_Landscape.jpg?w=450&c=0&fmt=webp');
+    }
+    60% {
+        background-image: url('https://images.fptplay53.net/media/OTT/VOD/2025/09/08/chuyen-di-dao-kinh-hoang-fpt-play-1757306187958_Landscape.jpg?w=450&c=0&fmt=webp');
+    }
+    80% {
+        background-image: url('https://images.fptplay53.net/media/OTT/VOD/2025/09/08/xuc-xac-sinh-tu-fpt-play-1757320362005_Landscape.jpg?w=450&c=0&fmt=webp');
+    }
+    100% {
+        background-image: url('https://images.fptplay53.net/media/OTT/VOD/2025/09/09/harp-va-nhung-nguoi-ban-phan-3-fpt-play-1757407710096_Landscape.jpg?w=450&c=0&fmt=webp');
+    }
+} */
+
+/* Video Modal Styles */
+.video-modal {
+  display: none;
+  position: fixed;
+  z-index: 10000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.9);
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.modal-content {
+  position: relative;
+  margin: 5% auto;
+  padding: 20px;
+  max-width: 90%;
+  width: 1000px;
+  background-color: #1a1a1a;
+  border-radius: 8px;
+  animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+  from {
+    transform: translateY(-50px);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.close-modal {
+  position: absolute;
+  right: 20px;
+  top: 20px;
+  color: #fff;
+  font-size: 40px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: color 0.3s, transform 0.3s;
+  z-index: 10001;
+}
+
+.close-modal:hover {
+  color: #ff6600;
+  transform: scale(1.2);
+}
+
+.modal-title {
+  font: 28px "SFProDisplay", Arial, sans-serif;
+  color: #fff;
+  margin: 20px 0;
+  text-align: center;
+}
+
+.video-container {
+  position: relative;
+  width: 100%;
+  padding-bottom: 56.25%;
+  /* 16:9 Aspect Ratio */
+  height: 0;
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+.video-container iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .modal-content {
+    width: 95%;
+    margin: 10% auto;
+    padding: 15px;
+  }
+
+  .modal-title {
+    font-size: 20px;
+  }
+
+  .close-modal {
+    font-size: 30px;
+    right: 15px;
+    top: 15px;
+  }
+}
